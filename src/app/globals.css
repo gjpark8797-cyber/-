@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/*
+ * claude.com(Anthropic 마케팅 사이트) 디자인 시스템 적용 — DESIGN.md 참고.
+ * 크림 캔버스 + 코랄 액센트 + 세리프 디스플레이. 기존 컴포넌트가 전부
+ * 이 토큰(--color-*)을 통해 색을 참조하므로, 여기만 바꾸면 앱 전체가 리페인트된다.
+ * 한글 본문은 Cormorant Garamond/Inter에 글자가 없어 자동으로 Pretendard로
+ * 폴백된다(같은 문장 안에서도 라틴/숫자만 세리프로 보이는 것은 의도된 동작).
+ */
+:root {
+  --color-bg: #faf9f5; /* canvas */
+  --color-surface: #efe9de; /* surface-card */
+  --color-surface-2: #f5f0e8; /* surface-soft */
+  --color-surface-strong: #e8e0d2; /* surface-cream-strong */
+  --color-ink: #141413;
+  --color-body: #3d3d3a;
+  --color-muted: #6c6a64;
+  --color-muted-soft: #8e8b82;
+  --color-border: #e6dfd8; /* hairline */
+  --color-track: #ebe6df; /* hairline-soft */
+
+  --color-accent: #cc785c; /* primary coral */
+  --color-accent-active: #a9583e;
+  --color-accent-2: #e8a55a; /* accent-amber */
+  --color-on-accent: #ffffff;
+
+  --color-good: #5db872;
+  --color-warn: #d4a017;
+  --color-crit: #c64545;
+
+  --color-cat-1: #cc785c; /* 무선 총 판매 — 코랄 */
+  --color-cat-2: #5db8a6; /* 010 — 틸 */
+  --color-cat-3: #e8a55a; /* MNO/초고속 — 앰버 */
+  --color-cat-4: #6c6a64; /* MVNO/IPTV — 뮤트 잉크 */
+
+  --color-surface-dark: #181715;
+  --color-surface-dark-elevated: #252320;
+  --color-surface-dark-soft: #1f1e1b;
+  --color-on-dark: #faf9f5;
+  --color-on-dark-soft: #a09d96;
+}
+
+@theme inline {
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-2: var(--color-surface-2);
+  --color-surface-strong: var(--color-surface-strong);
+  --color-ink: var(--color-ink);
+  --color-body: var(--color-body);
+  --color-muted: var(--color-muted);
+  --color-muted-soft: var(--color-muted-soft);
+  --color-border: var(--color-border);
+  --color-track: var(--color-track);
+  --color-accent: var(--color-accent);
+  --color-accent-active: var(--color-accent-active);
+  --color-accent-2: var(--color-accent-2);
+  --color-on-accent: var(--color-on-accent);
+  --color-good: var(--color-good);
+  --color-warn: var(--color-warn);
+  --color-crit: var(--color-crit);
+  --color-cat-1: var(--color-cat-1);
+  --color-cat-2: var(--color-cat-2);
+  --color-cat-3: var(--color-cat-3);
+  --color-cat-4: var(--color-cat-4);
+  --color-surface-dark: var(--color-surface-dark);
+  --color-surface-dark-elevated: var(--color-surface-dark-elevated);
+  --color-surface-dark-soft: var(--color-surface-dark-soft);
+  --color-on-dark: var(--color-on-dark);
+  --color-on-dark-soft: var(--color-on-dark-soft);
+
+  --font-sans: var(--font-inter), "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic",
+    sans-serif;
+  --font-display: var(--font-display), "Pretendard Variable", "Apple SD Gothic Neo",
+    "Malgun Gothic", serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 세리프 디스플레이 — 히어로 수치·섹션 타이틀 전용. 음수 자간이 브랜드 포인트. */
+.display-serif {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
